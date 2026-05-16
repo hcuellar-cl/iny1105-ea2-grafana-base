@@ -1,13 +1,14 @@
 # Imagen base oficial de Grafana
 FROM grafana/grafana:latest
 
-# TODO: Agrega los metadatos LABEL
-#       Campos requeridos: maintainer, version, description
-#       Ejemplo: LABEL maintainer="tu-correo@example.com"
+LABEL maintainer="h.cuellar@duocuc.cl"
+LABEL version="2.0.0"
+LABEL description="Imagen base de Grafana con metadatos y volumenes declarados"
 
-# TODO: Declara el VOLUME para persistir los datos de Grafana
-#       Directorio de datos de la aplicación: /var/lib/grafana
-#       Directorio de logs del servicio:      /var/log/grafana
+# Directorio de datos de la aplicación:
+VOLUME /var/lib/grafana
+# Directorio de logs del servicio:
+VOLUME /var/log/grafana
 
 # Puerto de la interfaz web de Grafana
 EXPOSE 3000
